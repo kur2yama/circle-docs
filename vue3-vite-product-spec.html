@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>圈子 H5 项目 Vue3 + JS + Vite 重建产品文档</title>
+  <style>
+    :root {
+      --fg: #172033;
+      --muted: #64748b;
+      --line: #d9e2ef;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --accent: #1769e0;
+      --soft: #eef5ff;
+      --code: #101828;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.72;
+    }
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 22px 72px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 30px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 24px;
+    }
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 19px;
+    }
+    p { margin: 10px 0; }
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    main {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 26px 30px 44px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--soft);
+      font-weight: 700;
+    }
+    code {
+      color: var(--code);
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+    pre {
+      overflow-x: auto;
+      background: #0f172a;
+      color: #e5edf8;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    pre code {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0;
+    }
+    ul, ol { padding-left: 22px; }
+    blockquote {
+      margin: 0 0 18px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      color: #25415f;
+    }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 18px;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+    .note {
+      background: #fff8e7;
+      border: 1px solid #f4d48a;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #664d03;
+      margin: 14px 0 20px;
+    }
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 18px 0 30px;
+    }
+    .scene-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+      padding: 14px;
+    }
+    .scene-card h3 {
+      margin-top: 0;
+      font-size: 17px;
+    }
+    .phone {
+      width: 260px;
+      max-width: 100%;
+      margin: 12px auto;
+      background: #f2f2f2;
+      border: 1px solid #d7dde8;
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    .screen {
+      min-height: 460px;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 12px;
+      position: relative;
+      font-size: 12px;
+      color: #222;
+    }
+    .bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid #f0f0f0;
+      font-weight: 700;
+      background: #fff;
+    }
+    .bar .left { position: absolute; left: 10px; color: #444; }
+    .bar .right { position: absolute; right: 10px; color: #444; }
+    .hero {
+      height: 128px;
+      background: linear-gradient(135deg, #e84048 0%, #f65f95 48%, #3882f1 100%);
+      color: white;
+      padding: 14px;
+      position: relative;
+    }
+    .hero .title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 40px;
+    }
+    .hero .meta {
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+    .notice {
+      margin: -18px 12px 10px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      padding: 0 10px;
+    }
+    .search-pill {
+      height: 34px;
+      border-radius: 18px;
+      background: #f5f5f5;
+      color: #999;
+      margin: 10px 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px 6px;
+      font-weight: 800;
+    }
+    .section-title span:last-child {
+      color: #999;
+      font-weight: 400;
+      font-size: 11px;
+    }
+    .cards-row {
+      display: flex;
+      gap: 8px;
+      padding: 0 12px 10px;
+      overflow: hidden;
+    }
+    .mini-card {
+      flex: 0 0 106px;
+      height: 72px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      color: white;
+      padding: 8px;
+      display: flex;
+      align-items: flex-end;
+      font-weight: 700;
+    }
+    .icon-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 10px 12px;
+    }
+    .icon-row div {
+      text-align: center;
+      color: #555;
+    }
+    .icon-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #eef5ff;
+      margin: 0 auto 5px;
+      border: 1px solid #d6e6ff;
+    }
+    .tabbar {
+      display: flex;
+      gap: 18px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .tabbar .active {
+      color: #222;
+      position: relative;
+    }
+    .tabbar .active:after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: -6px;
+      height: 4px;
+      border-radius: 4px;
+      background: #e84048;
+    }
+    .topic-card {
+      padding: 12px;
+      border-top: 8px solid #f5f5f5;
+      background: #fff;
+    }
+    .user-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+      flex: 0 0 auto;
+    }
+    .grow { flex: 1; }
+    .muted { color: #999; }
+    .follow {
+      width: 54px;
+      height: 24px;
+      border-radius: 14px;
+      background: #e84048;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    .tag {
+      color: #4e72aa;
+      font-weight: 700;
+    }
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .image-grid div {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: #dbeafe;
+    }
+    .single-media {
+      width: 170px;
+      height: 126px;
+      border-radius: 4px;
+      background: #dbeafe;
+      margin: 8px 0;
+      position: relative;
+    }
+    .play {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.55);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .actions {
+      display: flex;
+      justify-content: space-around;
+      color: #999;
+      padding-top: 6px;
+      border-top: 1px solid #f1f1f1;
+    }
+    .floating {
+      position: absolute;
+      right: 14px;
+      bottom: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #e84048;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(232,64,72,0.35);
+    }
+    .bottom-input {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 48px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+    }
+    .input-chip {
+      flex: 1;
+      height: 30px;
+      border-radius: 16px;
+      background: #f5f5f5;
+      color: #999;
+      padding: 7px 12px;
+    }
+    .side-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 84px;
+      display: grid;
+      gap: 12px;
+      color: #fff;
+      text-align: center;
+    }
+    .side-actions div:before {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.28);
+    }
+    .video-screen {
+      background: #050505;
+      color: #fff;
+    }
+    .video-stage {
+      height: 100%;
+      min-height: 460px;
+      background: radial-gradient(circle at 40% 32%, #303030, #050505 62%);
+      position: relative;
+      padding: 16px;
+    }
+    .video-info {
+      position: absolute;
+      left: 14px;
+      right: 74px;
+      bottom: 84px;
+    }
+    .form-row {
+      padding: 12px;
+      border-bottom: 1px solid #f1f1f1;
+    }
+    .textarea {
+      height: 120px;
+      background: #fafafa;
+      border-radius: 6px;
+      padding: 10px;
+      color: #999;
+      margin-top: 8px;
+    }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px;
+    }
+    .upload-grid div {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: #f2f2f2;
+      border: 1px dashed #cfcfcf;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      text-align: center;
+    }
+    .submit-btn-demo {
+      margin: 18px 12px;
+      height: 42px;
+      border-radius: 22px;
+      background: #e84048;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .profile-bg {
+      background: linear-gradient(180deg, #ffe6e8 0%, #f6f6f6 34%, #fff 100%);
+    }
+    .profile-head {
+      height: 120px;
+      padding: 46px 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .profile-head .avatar {
+      width: 54px;
+      height: 54px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 10px 8px;
+      text-align: center;
+      background: #fff;
+    }
+    .panel {
+      margin: 10px 10px 0;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .admin-list li {
+      list-style: none;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid #ebebeb;
+    }
+    .form-demo .line {
+      padding: 12px;
+      border-bottom: 1px solid #f1f1f1;
+    }
+    .form-demo .field {
+      margin-top: 8px;
+      height: 36px;
+      border-radius: 4px;
+      background: #f7f7f7;
+      color: #999;
+      padding: 8px;
+    }
+    .spec-list li {
+      margin: 6px 0;
+    }
+    .recommend-table td:first-child {
+      width: 22%;
+      font-weight: 700;
+      color: #25415f;
+    }
+    @media (max-width: 720px) {
+      .page { padding: 18px 12px 48px; }
+      header, main { padding: 20px 16px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 20px; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>圈子 H5 项目 Vue3 + JS + Vite 重建产品文档</h1>
+      <p class="lead">适用目标：根据当前 circle-manage 项目，重新生成一个 Vue3 + JavaScript + Vite 技术栈的新项目。</p>
+      <p class="lead">文档用途：作为产品需求、页面清单、接口契约、状态设计、技术迁移与验收标准的统一说明。</p>
+      <nav class="toc">
+        <a href="#position">1. 项目定位</a>
+        <a href="#tech">2. 技术目标</a>
+        <a href="#roles">3. 用户角色</a>
+        <a href="#env">4. 运行环境</a>
+        <a href="#modules">5. 核心业务模块</a>
+        <a href="#visuals">6. 页面样式图与复刻结构</a>
+        <a href="#routes">6. 路由清单</a>
+        <a href="#state">7. 全局状态设计</a>
+        <a href="#api">8. 接口规范</a>
+        <a href="#auth">9. 登录与授权</a>
+        <a href="#client">10. 客户端能力</a>
+        <a href="#wechat">11. 微信分享</a>
+        <a href="#rules">12. 通用业务规则</a>
+        <a href="#ui">13. UI 与交互要求</a>
+        <a href="#components">14. 组件清单</a>
+        <a href="#migration">15. 迁移实现建议</a>
+        <a href="#acceptance">16. 验收标准</a>
+        <a href="#risks">17. 主要风险点</a>
+        <a href="#mvp">18. 最小可交付版本</a>
+        <a href="#prompt">19. 生成提示词</a>
+        <a href="#mapping">20. 旧新映射</a>
+      </nav>
+    </header>
+    <main>
+      <section id="position">
+        <h2>1. 项目定位</h2>
+        <p>本项目是长江云系 App / H5 场景下的“圈子/话题社区”业务模块。用户可以浏览话题、查看帖子、评论互动、发布图文/视频内容、关注用户、查看个人中心；审核人员可以在管理入口审核帖子、评论、文章内容，并维护话题配置。</p>
+        <p>新项目需要保持现有业务能力、路由、接口参数和多站点构建逻辑，同时升级为 Vue3 + JS + Vite。</p>
+      </section>
+
+      <section id="tech">
+        <h2>2. 技术目标</h2>
+        <h3>2.1 新技术栈</h3>
+        <table>
+          <thead><tr><th>类型</th><th>推荐方案</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>构建工具</td><td>Vite</td><td>替代 Vue CLI / Webpack</td></tr>
+            <tr><td>框架</td><td>Vue 3</td><td>保持 JavaScript，不强制 TypeScript</td></tr>
+            <tr><td>组件写法</td><td>Composition API + 少量 Options API 兼容</td><td>新模块优先 Composition API；迁移旧组件可临时保留 Options API</td></tr>
+            <tr><td>路由</td><td>vue-router 4</td><td>保持 hash 模式</td></tr>
+            <tr><td>状态管理</td><td>Pinia</td><td>替代 Vuex 3</td></tr>
+            <tr><td>UI 组件</td><td>Vant 4 + Element Plus</td><td>Vant 用于 H5；Element Plus 用于审核/配置类后台页面</td></tr>
+            <tr><td>请求库</td><td>axios</td><td>保留统一 request 封装</td></tr>
+            <tr><td>轮播</td><td>swiper/vue 新版</td><td>替代 vue-awesome-swiper</td></tr>
+            <tr><td>视频播放</td><td>Vue3 版播放器或原生 AliPlayer 封装</td><td>当前 vue-aliplayer-v2 可能不兼容 Vue3</td></tr>
+          </tbody>
+        </table>
+        <h3>2.2 工程目录建议</h3>
+        <pre><code>src/
+  api/
+  assets/
+  components/
+  composables/
+  router/
+  stores/
+  utils/
+  views/
+    admin/
+    front/
+    special/</code></pre>
+      </section>
+
+      <section id="roles">
+        <h2>3. 用户角色</h2>
+        <table>
+          <thead><tr><th>角色</th><th>入口</th><th>能力</th></tr></thead>
+          <tbody>
+            <tr><td>普通游客</td><td>H5 浏览器、微信、App 内嵌页</td><td>浏览首页、话题、帖子详情、搜索、专题、分享页</td></tr>
+            <tr><td>登录用户</td><td>App 内、微信授权后、手机号登录后</td><td>发帖、评论、点赞、收藏、关注、个人中心、查看互动消息</td></tr>
+            <tr><td>内容作者</td><td>登录用户</td><td>编辑/删除自己的帖子，查看获赞/获评/粉丝/关注</td></tr>
+            <tr><td>审核人员</td><td>管理入口</td><td>审核帖子、评论、文章，查看审核数量</td></tr>
+            <tr><td>运营人员</td><td>管理入口</td><td>创建/编辑话题，配置话题样式、分享文案、榜单/Tab 设置</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="env">
+        <h2>4. 运行环境</h2>
+        <p>项目需要支持 App 内嵌 WebView、微信浏览器、普通手机浏览器和本地开发环境。</p>
+        <h3>4.1 多站点支持</h3>
+        <table>
+          <thead><tr><th>站点</th><th>siteId</th><th>scheme</th><th>wap 域名</th></tr></thead>
+          <tbody>
+            <tr><td>江汉风</td><td>10085</td><td>jingzhou://</td><td>wap.cjyunjianghanfeng.cn</td></tr>
+            <tr><td>云上大冶</td><td>10102</td><td>daye://</td><td>m-dayeyun.cjyun.org</td></tr>
+            <tr><td>云上咸安</td><td>10185</td><td>xianan://</td><td>wap.xarmt.cn</td></tr>
+            <tr><td>云上仙桃</td><td>10141</td><td>xiantao://</td><td>m.xiantaoapp.com</td></tr>
+            <tr><td>测试站</td><td>10001</td><td>changjiangyun://</td><td>localhost</td></tr>
+          </tbody>
+        </table>
+        <h3>4.2 Vite 环境变量</h3>
+        <pre><code>VITE_SITE=default
+VITE_ORIGIN=/huodong/circle-h5
+VITE_ORIGIN_OUTTER=https://example.com/huodong/circle-h5
+VITE_IMAGE_URL=https://img.cjyun.org.cn
+VITE_API_BASE=/
+VITE_PROXY_TARGET=http://m.cmstop.cjyun.test/</code></pre>
+      </section>
+
+      <section id="modules">
+        <h2>5. 核心业务模块</h2>
+        <h3>5.1 首页</h3>
+        <p>路由：<code>/index</code>。按站点切换 default、xianan、xiantao 首页。能力包括下拉刷新、顶部轮播、公告轮播、推荐话题、热门话题、活动模块、帖子流、榜单、发帖入口、搜索入口、点赞收藏关注、客户端跳转、微信分享。</p>
+        <h3>5.2 话题列表与搜索</h3>
+        <p>路由：<code>/topiclist/</code>、<code>/pure-topiclist</code>、<code>/topic-search</code>、<code>/report-taglist</code>。支持全部话题、关键词搜索、推荐问政话题、跳转详情。</p>
+        <h3>5.3 话题详情</h3>
+        <p>路由：<code>/topicdetails/:id</code>。展示话题头图、简介、统计数据、帖子列表、最新/最热 Tab、关注话题、进入发帖、微信分享和 PV 统计。</p>
+        <h3>5.4 帖子详情 / 分享详情</h3>
+        <p>路由：<code>/sharedetail/:id</code>、<code>/topic_edit/:id</code>。展示图文、视频、轮播图片、投票、位置、标签、作者信息、评论列表、点赞、收藏、分享、打赏和编辑能力。</p>
+        <h3>5.5 发帖</h3>
+        <p>路由：<code>/take_post</code>。支持文字、话题选择、图片上传、视频上传、拖拽排序、图片压缩、位置选择、匿名发布、登录校验和客户端唤醒。</p>
+        <h3>5.6 个人中心</h3>
+        <p>路由：<code>/usercenter/:id</code>。支持本人和他人主页、统计数据、帖子列表、关注粉丝获赞获评入口、黑名单入口、帖子编辑/删除。</p>
+        <h3>5.7 消息和互动列表</h3>
+        <p>路由：<code>/notify</code>、<code>/attentions</code>、<code>/fans</code>、<code>/collections</code>、<code>/get_comments</code>、<code>/get_praised</code>、<code>/comments</code>、<code>/blockuser</code>。</p>
+        <h3>5.8 专题页</h3>
+        <p>路由：<code>/special/:id</code>、<code>/content-list</code>。仙桃站点使用定制页面，其他站点使用默认页面。</p>
+        <h3>5.9 审核管理</h3>
+        <p>路由：<code>/</code>、<code>/article</code>、<code>/comment</code>、<code>/topic</code>、<code>/topic_set</code>、<code>/topic_view</code>。支持审核数量、帖子/评论/文章审核、话题管理、创建编辑话题、驳回/下线理由。</p>
+      </section>
+
+      <section id="visuals">
+        <h2>6. 页面样式图与复刻结构</h2>
+        <p>本节按现有 Vue2 代码的 template 结构整理，不是重新设计稿。生成 Vue3 项目时，应优先复刻这些模块顺序、层级关系、间距、颜色和交互状态，再做内部代码重构。</p>
+        <div class="note">视觉基准：设计稿宽度按 375px 移动端理解；当前代码使用 rem，常见尺寸为顶部栏 0.44-0.48rem、头像 0.32rem、用户中心头像 0.54rem、内容左右边距 0.12-0.16rem、主题红色 #E84048。</div>
+
+        <h3>6.1 全局主题 Token</h3>
+        <table>
+          <thead><tr><th>Token</th><th>值</th><th>来源/用途</th></tr></thead>
+          <tbody>
+            <tr><td>主色</td><td><code>#E84048</code></td><td>发布按钮、关注按钮、Tab 下划线、提醒角标、审核关键操作</td></tr>
+            <tr><td>辅助渐变</td><td><code>#E84048 -> #F65F95</code></td><td>头部高亮线、部分强调装饰</td></tr>
+            <tr><td>链接蓝</td><td><code>#4E72AA</code> / <code>#167DFF</code></td><td>话题标签、状态文案、信息链接</td></tr>
+            <tr><td>正文</td><td><code>#222222</code> / <code>#333333</code></td><td>标题、昵称、主要内容</td></tr>
+            <tr><td>次级文字</td><td><code>#666666</code> / <code>#999999</code></td><td>时间、统计、提示、按钮弱态</td></tr>
+            <tr><td>页面背景</td><td><code>#F2F2F2</code> / <code>#F5F5F5</code></td><td>列表页分隔、个人中心承载背景</td></tr>
+            <tr><td>卡片背景</td><td><code>#FFFFFF</code></td><td>帖子卡片、表单、面板</td></tr>
+            <tr><td>常用圆角</td><td><code>0.04rem</code> / <code>0.06rem</code> / <code>0.08rem</code></td><td>图片、卡片、内容面板</td></tr>
+            <tr><td>胶囊圆角</td><td><code>0.13rem</code> / <code>0.21rem</code></td><td>关注按钮、编辑资料、位置标签</td></tr>
+          </tbody>
+        </table>
+
+        <h3>6.2 通用头部 Header</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>标准标题头</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span>话题管理</span><span class="right">⌕</span></div>
+              <div class="form-row">页面内容区域从 0.44rem / 0.48rem 后开始</div>
+            </div></div>
+            <ul class="spec-list">
+              <li>对应结构：<code>.header-wrapper</code> + <code>.title</code> + 返回/搜索/分享图标。</li>
+              <li>透明态用于视频详情、话题详情首屏；滚动后切换白底黑字。</li>
+              <li>Android App 内增加顶部安全距离，当前类名为 <code>is-android-style</code>。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>用户信息头</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span></span><span class="right">↗</span></div>
+              <div class="topic-card" style="border-top:0">
+                <div class="user-line"><div class="avatar"></div><div class="grow"><b>用户昵称</b><br><span class="muted">认证/匿名状态</span></div><div class="follow">关注</div></div>
+              </div>
+            </div></div>
+            <ul class="spec-list">
+              <li>对应结构：<code>.avatar-wrap</code>、<code>.left-pannel</code>、<code>.right-pannel</code>。</li>
+              <li>帖子详情图文模式顶部显示作者头像、昵称、关注和精选标识。</li>
+              <li>匿名帖需要隐藏真实头像、昵称、认证标识。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.3 首页 /index</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>首页模块结构</h3>
+            <div class="phone"><div class="screen">
+              <div class="hero"><div class="title">首页 Banner</div><div class="meta">swiper + van-image</div></div>
+              <div class="notice"><b>头条</b><span class="muted grow">公告内容垂直轮播</span><span>›</span></div>
+              <div class="search-pill"><span>请输入关键字</span><b>搜索</b></div>
+              <div class="section-title"><b>热点话题</b><span>查看更多 ></span></div>
+              <div class="cards-row"><div class="mini-card">#话题#</div><div class="mini-card">#活动#</div></div>
+              <div class="section-title"><b>图标模块</b><span></span></div>
+              <div class="icon-row"><div><div class="icon-dot"></div>入口</div><div><div class="icon-dot"></div>入口</div><div><div class="icon-dot"></div>入口</div><div><div class="icon-dot"></div>入口</div></div>
+              <div class="tabbar"><span class="active">最新</span><span class="muted">关注</span></div>
+              <div class="topic-card"><div class="user-line"><div class="avatar"></div><div class="grow">昵称<br><span class="muted">刚刚</span></div><div class="follow">关注</div></div><p><span class="tag">#话题#</span> 帖子内容摘要...</p><div class="image-grid"><div></div><div></div><div></div></div><div class="actions"><span>转发</span><span>评论</span><span>点赞</span></div></div>
+            </div></div>
+            <ul class="spec-list">
+              <li>代码结构：<code>.index-wrapper</code> → <code>van-pull-refresh</code> → Banner/Notice/Search/Recommend/ModuleTabs/PostList。</li>
+              <li>首页包含多个可配置模块，必须按接口开关决定展示，不要写死模块。</li>
+              <li>仙桃/咸安首页结构基本一致，但素材、模块顺序和部分专题入口不同。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>首页 Tab 模块三种形态</h3>
+            <div class="phone"><div class="screen">
+              <div class="tabbar"><span class="active">图文</span><span>活动</span><span>视频</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px">
+                <div style="height:120px;border-radius:6px;background:#dbeafe"></div>
+                <div>
+                  <b>精选推荐</b>
+                  <div class="user-line" style="margin-top:10px"><div class="icon-dot"></div><span>内容标题</span></div>
+                  <div class="user-line"><div class="icon-dot"></div><span>内容标题</span></div>
+                </div>
+              </div>
+              <div class="cards-row"><div class="mini-card">横滑专题</div><div class="mini-card">活动轮播</div></div>
+              <div style="padding:12px">
+                <div style="height:96px;border-radius:6px;background:#111;position:relative"><div class="play"></div></div>
+              </div>
+            </div></div>
+            <ul class="spec-list">
+              <li>Tab1：左一大图 + 右侧精选推荐列表。</li>
+              <li>Tab2：大图轮播 + 下方缩略导航。</li>
+              <li>Tab3：上方大视频/图 + 下方一大二小组合。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.4 帖子列表卡片</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>单列帖子卡片</h3>
+            <div class="phone"><div class="screen">
+              <div class="topic-card" style="border-top:0">
+                <div class="user-line"><div class="avatar"></div><div class="grow"><b>昵称（手机号）</b><br><span class="muted">2026-05-27</span></div><div class="follow">关注</div></div>
+                <p><span class="tag">#话题名称#</span> 帖子内容最多展示若干行，列表页保留换行清理逻辑。</p>
+                <div class="single-media"></div>
+                <div class="actions"><span>转发</span><span>评论 12</span><span>点赞 99</span></div>
+              </div>
+              <div class="topic-card">
+                <div class="user-line"><div class="avatar"></div><div class="grow"><b>匿名用户</b><br><span class="muted">1小时前</span></div></div>
+                <p><span class="tag">#话题#</span> 多图内容</p>
+                <div class="image-grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="actions"><span>转发</span><span>评论</span><span>点赞</span></div>
+              </div>
+            </div></div>
+            <ul class="spec-list">
+              <li>对应组件：<code>topicListStyleOne.vue</code>。</li>
+              <li>结构：用户区 → 内容区 → 资源区 → 位置 → 交互区 → 点赞列表 → 回复预览。</li>
+              <li>图片场景：单图、多图九宫格、视频封面三类必须分别实现。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>列表资源规则</h3>
+            <table>
+              <thead><tr><th>类型</th><th>结构</th><th>复刻要求</th></tr></thead>
+              <tbody>
+                <tr><td>单图</td><td><code>.single-picture</code></td><td>根据宽高判断横图，横图使用更宽比例，竖图保留固定宽高。</td></tr>
+                <tr><td>多图</td><td><code>.multiple-picture li</code></td><td>最多展示 9 张，3 列方图，间距小。</td></tr>
+                <tr><td>视频</td><td><code>.single-video</code></td><td>封面图上叠加播放按钮，可调起列表播放器。</td></tr>
+                <tr><td>位置</td><td><code>.location-panel</code></td><td>浅灰胶囊，左侧位置图标。</td></tr>
+                <tr><td>精选</td><td><code>.topic-selection</code></td><td>在用户区右侧展示精选图标。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>6.5 话题详情 /topicdetails/:id</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>单 Tab 话题详情</h3>
+            <div class="phone"><div class="screen">
+              <div class="hero"><div class="title">#话题名称#</div><div class="meta">123参与 · 456浏览</div></div>
+              <div class="form-row"><b>话题简介</b><br><span class="muted">简介折叠/展开，支持运营配置。</span></div>
+              <div class="form-row">时间筛选器：开始时间 - 结束时间</div>
+              <div class="topic-card"><div class="user-line"><div class="avatar"></div><div class="grow">昵称<br><span class="muted">刚刚</span></div></div><p><span class="tag">#话题#</span> 帖子列表</p><div class="actions"><span>转发</span><span>评论</span><span>点赞</span></div></div>
+              <div class="floating">发帖</div>
+            </div></div>
+            <ul class="spec-list">
+              <li>代码结构：<code>TopicDetailTop</code> → <code>time-picker</code> → <code>topic-list-style-one/two</code> → 浮动发帖。</li>
+              <li>滚动超过 Banner 后，头部从透明切白底；超过两屏显示返回顶部。</li>
+              <li>浮动按钮支持默认按钮和运营自定义发帖图片。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>双 Tab 话题详情</h3>
+            <div class="phone"><div class="screen">
+              <div class="hero"><div class="title">#双 Tab 话题#</div><div class="meta">话题头图</div></div>
+              <div class="tabbar"><span class="active">最新</span><span>最热</span></div>
+              <div class="topic-card"><div class="user-line"><div class="avatar"></div><div class="grow">用户 A<br><span class="muted">按当前 Tab 排序</span></div></div><div class="image-grid"><div></div><div></div><div></div></div></div>
+              <div class="floating">发帖</div>
+            </div></div>
+            <ul class="spec-list">
+              <li>话题设置中 <code>setting_type == 2</code> 时展示 Vant Tabs。</li>
+              <li>每个 Tab 可配置名称、排序方式、列表样式。</li>
+              <li>Vue3 中 Vant 4 应使用 <code>v-model:active</code>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.6 帖子详情 /sharedetail/:id</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>图文详情</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span></span><span class="right">↗</span></div>
+              <div class="single-media" style="width:100%;height:190px;border-radius:0;margin:0"></div>
+              <div class="form-row"><span class="tag">#话题名称#</span><p>正文内容支持换行，图片模式下内容在轮播下方。</p></div>
+              <div class="form-row muted">📍 地理位置</div>
+              <div class="form-row"><b>评论</b><span class="muted"> 12条评论</span></div>
+              <div class="topic-card" style="border-top:0"><div class="user-line"><div class="avatar"></div><div class="grow"><b>评论用户</b><br><span>评论内容文字</span><br><span class="muted">刚刚 · 回复</span></div></div></div>
+              <div class="bottom-input"><div class="input-chip">喜欢就写个评论支持下吧~</div><span>♡</span><span>↗</span><span>👍</span></div>
+            </div></div>
+            <ul class="spec-list">
+              <li>代码结构：Header → 图片轮播 → 内容 → 位置 → Reward → 评论列表 → 底部评论操作条。</li>
+              <li>评论支持主评论、二级回复、展开/收起、点赞。</li>
+              <li>未审核状态显示 <code>.wait-audit-wrapper</code> 覆盖提示。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>视频详情</h3>
+            <div class="phone"><div class="screen video-screen">
+              <div class="video-stage">
+                <div class="play"></div>
+                <div class="side-actions"><div>收藏</div><div>点赞</div><div>评论</div><div>分享</div></div>
+                <div class="video-info"><div class="user-line"><div class="avatar"></div><div><b>作者昵称</b></div><div class="follow">关注</div></div><p><span class="tag">#话题#</span> 视频描述内容，可点击展开。</p></div>
+                <div class="bottom-input"><div class="input-chip">喜欢就写个评论支持下吧~</div></div>
+              </div>
+            </div></div>
+            <ul class="spec-list">
+              <li>代码结构：<code>.video-detail-wrapper</code> → 播放器 → 右侧操作栏 → 底部作者/正文 → 评论输入。</li>
+              <li>横屏视频支持“全屏查看”，全屏时隐藏右侧操作和底部信息。</li>
+              <li>视频标签显示在播放器信息区附近，标签 id 6 会被过滤。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.7 发帖 /take_post</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>图文发帖</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span>发布</span></div>
+              <div class="form-row"><b>内容</b><div class="textarea">分享身边新鲜事…<br><br><span class="tag">#已选话题#</span></div></div>
+              <div class="form-row"><span class="tag">#添加话题#</span></div>
+              <div class="upload-grid"><div>图片</div><div>图片</div><div>上传照片/视频<br>最多9张</div></div>
+              <div class="form-row">添加位置 ×</div>
+              <div class="form-row">□ 匿名　ⓘ</div>
+              <div class="form-row">☑ 我已阅读并同意《协议》</div>
+              <div class="submit-btn-demo">发布</div>
+            </div></div>
+            <ul class="spec-list">
+              <li>上传区是 3 列网格，附件可拖拽排序。</li>
+              <li>最多 9 张图片；当只有 1 个视频时，不再允许继续混合图片。</li>
+              <li>图片上传前要压缩，保留 Android App 特殊上传入口。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>视频发帖</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span>发布视频</span></div>
+              <div class="form-row"><b>内容</b><div class="textarea">视频描述...</div></div>
+              <div class="upload-grid"><div style="grid-column:span 2;background:#111;color:#fff;position:relative">视频封面<div class="play"></div></div><div>删除</div></div>
+              <div class="form-row">选择视频标签(必选)*　请选择 ˅</div>
+              <div class="form-row">选择视频标签(非必填)　请选择 ˅</div>
+              <div class="form-row">上传视频封面图</div>
+              <div class="submit-btn-demo">发布</div>
+            </div></div>
+            <ul class="spec-list">
+              <li>视频模式出现必选/非必选标签选择器和封面图上传。</li>
+              <li>VMS 上传流程：先获取 unique key，再上传视频文件。</li>
+              <li>发布前必须校验协议、话题、视频必选标签和上传完成状态。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.8 个人中心 /usercenter/:id</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>本人主页</h3>
+            <div class="phone"><div class="screen profile-bg">
+              <div class="bar" style="background:transparent;border:0"><span class="left">‹</span></div>
+              <div class="profile-head"><div class="avatar"></div><div class="grow"><b style="font-size:15px">用户昵称</b><br><span class="muted">认证标识</span></div><div class="follow">编辑资料</div></div>
+              <div class="stats"><div><b>12</b><br>关注</div><div><b>8</b><br>粉丝</div><div><b>99</b><br>获赞</div><div><b>5</b><br>获评</div><div><b>0</b><br>拉黑</div></div>
+              <div class="panel"><div class="tabbar"><span class="active">发布</span><span>点赞</span><span>相册</span></div><div class="topic-card" style="border-top:0"><div class="user-line"><div class="avatar"></div><div class="grow">我的帖子<br><span class="muted">待审核/已驳回/匿名状态</span></div><span>⋯</span></div><p>帖子内容</p><div class="image-grid"><div></div><div></div><div></div></div></div></div>
+            </div></div>
+            <ul class="spec-list">
+              <li>本人主页显示编辑资料、拉黑入口和帖子操作菜单。</li>
+              <li>帖子状态标签包括匿名、已驳回、待审核。</li>
+              <li>内容区高度使用视口计算，Vue3 复刻时建议改成 flex column。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>他人主页 / 被拉黑态</h3>
+            <div class="phone"><div class="screen profile-bg">
+              <div class="bar" style="background:transparent;border:0"><span class="left">‹</span></div>
+              <div class="profile-head"><div class="avatar"></div><div class="grow"><b>TA 的昵称</b></div><div class="follow">关注</div></div>
+              <div class="stats"><div><b>12</b><br>关注</div><div><b>8</b><br>粉丝</div><div><b>99</b><br>获赞</div><div><b>5</b><br>获评</div><div></div></div>
+              <div class="panel" style="height:210px;display:flex;align-items:center;justify-content:center;text-align:center;color:#666">你已拉黑对方，无法查看 TA 的内容</div>
+            </div></div>
+            <ul class="spec-list">
+              <li>他人主页显示关注/已关注和拉黑/解除拉黑。</li>
+              <li>被拉黑或拉黑对方时，用独立空状态替代列表。</li>
+              <li>相册按年份、月份分组，图片为 3 列网格。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.9 搜索 /topic-search</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>搜索历史</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span style="background:#f5f5f5;border-radius:16px;padding:4px 46px;color:#999">请输入内容</span><span class="right">取消</span></div>
+              <div class="form-row"><b>搜索历史</b></div>
+              <div style="padding:0 12px;display:flex;gap:8px;flex-wrap:wrap"><span class="input-chip" style="flex:0 0 auto">乡村</span><span class="input-chip" style="flex:0 0 auto">活动</span></div>
+            </div></div>
+            <ul class="spec-list">
+              <li>历史记录保存在 Cookie：<code>searchHistoryList</code>。</li>
+              <li>清空输入时从结果态回到历史态。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>搜索结果</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span style="background:#f5f5f5;border-radius:16px;padding:4px 46px">关键词</span><span class="right">取消</span></div>
+              <div class="topic-card" style="border-top:0"><div class="user-line"><div class="avatar" style="border-radius:8px"></div><div class="grow"><b><span class="tag">#关键词话题#</span></b><br><span class="muted">123人浏览　45参与</span></div><div class="follow">关注</div></div></div>
+              <div class="form-row muted" style="text-align:center">查看全部</div>
+              <div class="topic-card"><div class="user-line"><div class="avatar"></div><div class="grow">昵称<br><span class="muted">时间</span></div></div><p>包含 <span class="tag">关键词</span> 的帖子内容</p><div class="single-media"><div class="play"></div></div><div class="actions"><span>转发</span><span>评论</span><span>点赞</span></div></div>
+            </div></div>
+            <ul class="spec-list">
+              <li>结果上方最多露出一个话题结果，多于一个时展示“查看全部”。</li>
+              <li>帖子结果复用通用帖子卡片，关键词高亮。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.10 管理端首页与话题配置</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>管理首页</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span>管理</span></div>
+              <ul class="admin-list" style="padding:0;margin:12px">
+                <li><span>📝 帖子审核</span><span class="muted">12 ›</span></li>
+                <li><span>💬 评论审核</span><span class="muted">8 ›</span></li>
+                <li><span>🏷 话题管理</span><span class="muted">›</span></li>
+              </ul>
+            </div></div>
+            <ul class="spec-list">
+              <li>对应页面：<code>Home.vue</code>。</li>
+              <li>白底列表，行高约 0.6rem，左侧图标 + 标题，右侧数量 + 箭头。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>话题创建/编辑</h3>
+            <div class="phone"><div class="screen">
+              <div class="bar"><span class="left">‹</span><span>话题设置</span></div>
+              <div class="form-demo">
+                <div class="line"><b>名称</b><div class="field">话题名称</div></div>
+                <div class="line"><b>分类</b><div class="field">请选择分类 ˅</div></div>
+                <div class="line"><b>简介</b><div class="textarea" style="height:70px">话题简介</div></div>
+                <div class="line"><b>上传背景图</b><div class="upload-grid" style="padding:8px 0"><div>上传</div></div></div>
+                <div class="line"><b>话题帖子样式</b><div class="field">单tab ˅</div></div>
+                <div class="line"><b>自定义分享卡片</b><div class="field">标题/描述/缩略图</div></div>
+              </div>
+              <div class="submit-btn-demo">保存</div>
+            </div></div>
+            <ul class="spec-list">
+              <li>对应页面：<code>Topic_Set.vue</code>。</li>
+              <li>字段包括名称、分类、简介、背景图、帖子样式、列表样式、Tab 排序、分享卡片。</li>
+              <li>Vue3 中 Element Plus 表单和 Vant Picker 可以混用，但需要统一弹层层级。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.11 专题与内容列表</h3>
+        <div class="scene-grid">
+          <div class="scene-card">
+            <h3>专题页</h3>
+            <div class="phone"><div class="screen">
+              <div class="hero"><div class="title">专题 Banner</div><div class="meta">swiper 图片</div></div>
+              <div class="section-title"><b>内容分类</b><span></span></div>
+              <div class="icon-row"><div><div class="icon-dot"></div>采摘</div><div><div class="icon-dot"></div>民宿</div><div><div class="icon-dot"></div>特产</div><div><div class="icon-dot"></div>更多</div></div>
+              <div class="topic-card"><div class="single-media" style="width:100%;height:120px"></div><b>内容标题</b><p class="muted">内容摘要</p></div>
+            </div></div>
+            <ul class="spec-list">
+              <li>默认专题和仙桃专题走不同页面，生成新项目时保留站点分支。</li>
+              <li>内容跳转可能进入 App 原生内容页，也可能打开 H5 内容列表。</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h3>弹层场景清单</h3>
+            <table>
+              <thead><tr><th>场景</th><th>组件</th><th>复刻重点</th></tr></thead>
+              <tbody>
+                <tr><td>评论输入</td><td>ActionSheet + Field</td><td>底部弹出，含匿名开关和发布按钮。</td></tr>
+                <tr><td>评论列表</td><td>ActionSheet</td><td>视频详情半屏评论，支持无限滚动。</td></tr>
+                <tr><td>话题选择</td><td>ActionSheet</td><td>图标、话题名、简介三段式列表。</td></tr>
+                <tr><td>Picker</td><td>Vant Picker</td><td>分类、排序、视频标签、时间选择。</td></tr>
+                <tr><td>登录</td><td>MobileLogin</td><td>手机号、验证码、倒计时、微信绑定。</td></tr>
+                <tr><td>地图</td><td>Map + MapSearch</td><td>高德地图、地点搜索、回填经纬度和名称。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>6.12 生成 Vue3 项目时的复刻 Checklist</h3>
+        <table>
+          <thead><tr><th>页面</th><th>必须 1:1 保留的结构</th><th>可优化点</th></tr></thead>
+          <tbody>
+            <tr><td>首页</td><td>Banner、公告、搜索、话题横滑、热门帖子、图标模块、横滑模块、Tab 模块、帖子流。</td><td>模块配置用 schema 渲染，减少重复 Index/Index_xianan/Index_xiantao 代码。</td></tr>
+            <tr><td>帖子卡片</td><td>用户区、话题标签、资源区、位置、交互、点赞/回复预览。</td><td>抽成单一 TopicCard，通过 layout prop 切换单列/双列。</td></tr>
+            <tr><td>话题详情</td><td>头图、简介、统计、时间筛选、单/双 Tab 列表、浮动发帖、返回顶部。</td><td>滚动状态用 composable 节流处理。</td></tr>
+            <tr><td>帖子详情</td><td>图文和视频两套布局、评论列表、评论输入、分享/点赞/收藏、打赏。</td><td>播放器懒加载，只在视频帖加载播放器 SDK。</td></tr>
+            <tr><td>发帖</td><td>文本、话题、附件网格、视频标签、封面、位置、匿名、协议、发布按钮。</td><td>上传任务队列化，避免大文件同时上传造成卡顿。</td></tr>
+            <tr><td>个人中心</td><td>顶部用户信息、统计、发布/点赞/相册 Tab、状态标签、操作菜单、拉黑空态。</td><td>列表虚拟化或分页卸载，降低长列表内存。</td></tr>
+            <tr><td>管理端</td><td>审核入口、审核列表、详情、驳回理由、话题配置表单。</td><td>Element Plus 表单校验补齐，避免提交脏数据。</td></tr>
+          </tbody>
+        </table>
+
+        <h3>6.13 性能与工程优化建议</h3>
+        <table class="recommend-table">
+          <tbody>
+            <tr><td>首屏加载</td><td>首页拆包：Swiper、播放器、地图、Element Plus 都不要进入首屏主包。路由级懒加载，Vant 组件按需引入，图片开启懒加载和合理占位。</td></tr>
+            <tr><td>视频播放器</td><td>封装 <code>VideoPlayerAdapter</code>。仅视频详情或列表播放时动态加载 AliPlayer SDK；离开页面必须 destroy；全屏状态与页面滚动锁定解耦；列表只允许一个播放器实例。</td></tr>
+            <tr><td>内存占用</td><td>长列表分页追加时限制保留数量，或使用虚拟列表；图片预览关闭后释放引用；发帖页大图压缩后再入队；视频上传完成后清理本地 blob/url。</td></tr>
+            <tr><td>滚动性能</td><td>滚动监听统一节流，返回顶部和透明头切换不要每帧 setState；列表卡片避免深层 watch；点赞状态局部更新。</td></tr>
+            <tr><td>图片优化</td><td>统一 <code>getThumb</code>，优先展示 thumb；九宫格使用固定 aspect-ratio，避免图片加载造成布局抖动；大图预览再加载原图。</td></tr>
+            <tr><td>上传优化</td><td>图片压缩放到异步队列；视频上传显示进度和可取消状态；接口层区分图片、视频、封面三个任务；弱网下禁止重复发布。</td></tr>
+            <tr><td>微信/App 能力</td><td>本地开发提供 mock <code>mc</code> 和 mock <code>wx</code>，真机再验证 OAuth、分享、App 登录、scheme 唤醒和 Android 上传。</td></tr>
+            <tr><td>代码复用</td><td>把 clientConfig/common/wxconfig/backTop/pvStat 改为 composables；保留业务行为，但避免 mixins 隐式注入造成维护困难。</td></tr>
+            <tr><td>样式维护</td><td>建立 <code>theme.less</code>，把 #E84048、文字色、间距、圆角、头像尺寸、媒体尺寸抽为变量；站点差异通过配置覆盖。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="routes">
+        <h2>6. 路由清单</h2>
+        <table>
+          <thead><tr><th>路径</th><th>名称</th><th>模块</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>/</code></td><td>Home</td><td>管理</td><td>管理首页/审核入口</td></tr>
+            <tr><td><code>/article</code></td><td>Article</td><td>管理</td><td>文章审核</td></tr>
+            <tr><td><code>/comment</code></td><td>Comment</td><td>管理</td><td>评论审核</td></tr>
+            <tr><td><code>/topic</code></td><td>Topic</td><td>管理</td><td>话题管理</td></tr>
+            <tr><td><code>/topic_set</code></td><td>Topic_Set</td><td>管理</td><td>新增/编辑话题</td></tr>
+            <tr><td><code>/topic_view</code></td><td>Topic_View</td><td>管理</td><td>话题查看</td></tr>
+            <tr><td><code>/index</code></td><td>Index</td><td>前台</td><td>首页，按站点切换</td></tr>
+            <tr><td><code>/topiclist/</code></td><td>TopicList</td><td>前台</td><td>话题列表</td></tr>
+            <tr><td><code>/topicdetails/:id</code></td><td>TopicDetails</td><td>前台</td><td>话题详情</td></tr>
+            <tr><td><code>/sharedetail/:id</code></td><td>ShareDetail</td><td>前台</td><td>帖子详情</td></tr>
+            <tr><td><code>/take_post</code></td><td>TakePost</td><td>前台</td><td>发帖</td></tr>
+            <tr><td><code>/usercenter/:id</code></td><td>UserCenter</td><td>前台</td><td>用户中心</td></tr>
+            <tr><td><code>/special/:id</code></td><td>Special</td><td>专题</td><td>专题详情</td></tr>
+          </tbody>
+        </table>
+        <p>新项目必须使用 <code>createWebHashHistory()</code>，保持 hash 路由，避免影响已有分享链接。</p>
+      </section>
+
+      <section id="state">
+        <h2>7. 全局状态设计</h2>
+        <p>建议使用 Pinia，拆成 <code>app</code>、<code>auth</code>、<code>site</code> 三个 store。</p>
+        <table>
+          <thead><tr><th>Store</th><th>关键字段</th></tr></thead>
+          <tbody>
+            <tr><td>app</td><td>isLoading、headerTitle、pageon、isAndroid、isClearTime、isMobileLoginDialog、startupDone</td></tr>
+            <tr><td>auth</td><td>appUserPublicInfo、appUserInfo、h5UserInfo、wxCode、openid、waitOpenid、accessToken、isBindOpenid、isUpdateDataAfterLogin</td></tr>
+            <tr><td>site</td><td>currentSite、auditLevel、auditSwitch</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="api">
+        <h2>8. 接口规范</h2>
+        <h3>8.1 请求封装</h3>
+        <ul>
+          <li><code>baseURL</code> 默认为 <code>/</code>，超时 20000ms。</li>
+          <li>开发环境保留 <code>/api</code> 前缀，由 Vite proxy 转发；生产环境移除 <code>/api/</code> 前缀。</li>
+          <li>请求开始设置 loading，响应或异常关闭 loading。</li>
+          <li>POST 默认使用 <code>application/x-www-form-urlencoded;charset=UTF-8</code>。</li>
+          <li>存在 App 用户签名信息时，自动注入 <code>memberid/timestamp/sign/nonce</code>。</li>
+        </ul>
+        <h3>8.2 API 清单</h3>
+        <table>
+          <thead><tr><th>方法</th><th>路径</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>GET</td><td><code>/api/circle/audit</code></td><td>审核数量</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/topic</code></td><td>帖子审核相关</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/reply</code></td><td>评论审核相关</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/tag</code></td><td>话题管理</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/tagapi</code></td><td>前台话题相关</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/topicapi</code></td><td>前台帖子列表/详情/操作</td></tr>
+            <tr><td>POST</td><td><code>/api/circle/diggapi</code></td><td>点赞</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/replyapi</code></td><td>帖子评论</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/commonapi</code></td><td>关注、分享、收藏等通用操作</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/circle/memberapi</code></td><td>用户相关</td></tr>
+            <tr><td>POST</td><td><code>/api/circle/postingapi</code></td><td>发帖</td></tr>
+            <tr><td>GET</td><td><code>/api/circle/rankApi</code></td><td>榜单</td></tr>
+            <tr><td>POST</td><td><code>/api/index/upload/file?type=attachment&amp;file=upload</code></td><td>图片上传</td></tr>
+            <tr><td>GET/POST</td><td><code>/api/index/vms/*</code></td><td>视频上传</td></tr>
+            <tr><td>GET</td><td><code>/api/ajax/user</code></td><td>H5 登录状态</td></tr>
+            <tr><td>POST</td><td><code>/api/login/sendsmsNoCaptcha</code></td><td>发送短信验证码</td></tr>
+            <tr><td>POST</td><td><code>/api/login/cloud</code></td><td>手机验证码登录</td></tr>
+            <tr><td>GET</td><td><code>/api/ajax/wechatShare</code></td><td>微信分享签名</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="auth">
+        <h2>9. 登录与授权</h2>
+        <h3>9.1 App 内登录</h3>
+        <ol>
+          <li>判断 <code>mc.isClient()</code>。</li>
+          <li>调用 <code>mc.userGetInfo</code> 获取公共用户信息。</li>
+          <li>调用 <code>mc.userGetEncryptInfo</code> 获取接口签名信息。</li>
+          <li>未登录时调用 <code>mc.userLogin</code> 后重试。</li>
+        </ol>
+        <h3>9.2 微信浏览器登录</h3>
+        <ol>
+          <li>读取 Cookie：<code>circle_openid_new</code>。</li>
+          <li>URL 有 <code>code</code> 时调用 <code>/api/circle/commonapi?action=wxuser</code>。</li>
+          <li>已绑定时保存 openid 和 H5 用户信息。</li>
+          <li>未绑定时打开手机号登录弹窗。</li>
+          <li>没有 code 时跳转微信 OAuth。</li>
+        </ol>
+        <h3>9.3 普通浏览器登录</h3>
+        <p>调用 <code>/api/ajax/user</code> 检测登录；未登录时打开手机号登录弹窗；通过短信验证码接口登录。</p>
+      </section>
+
+      <section id="client">
+        <h2>10. 客户端能力</h2>
+        <table>
+          <thead><tr><th>能力</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>mc.isClient()</code></td><td>判断是否 App 内</td></tr>
+            <tr><td><code>mc.pushLinkViewController(url, title)</code></td><td>App 内打开 H5 链接</td></tr>
+            <tr><td><code>mc.openContentView(payload)</code></td><td>打开原生内容详情</td></tr>
+            <tr><td><code>mc.userGetInfo(callback)</code></td><td>获取用户基础信息</td></tr>
+            <tr><td><code>mc.userGetEncryptInfo(callback)</code></td><td>获取加密签名信息</td></tr>
+            <tr><td><code>mc.userLogin(callback)</code></td><td>唤起 App 登录</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="wechat">
+        <h2>11. 微信分享</h2>
+        <p>进入需要分享的页面后调用 <code>GET /api/ajax/wechatShare?url={encodeURIComponent(location.href)}</code>，成功后配置 <code>wx.config</code> 和各分享 API。</p>
+        <p>默认分享图：<code>https://img.cjyun.org.cn/a/10688/202305/1cdf78362097cf32a32c330193e3ad91.png</code></p>
+      </section>
+
+      <section id="rules">
+        <h2>12. 通用业务规则</h2>
+        <h3>12.1 匿名规则</h3>
+        <p>当帖子 <code>anonymous == '1'</code> 时，作者本人可看到真实头像和昵称，非作者看到匿名头像和“匿名用户”，认证 V 标识对非作者隐藏。</p>
+        <h3>12.2 数字与时间格式</h3>
+        <p>大于等于 10000 显示为 <code>x.xw+</code>；角标数字大于等于 10 显示 <code>9+</code>。时间展示为刚刚、x分钟前、x小时前、x天前或 <code>YYYY-MM-DD</code>。</p>
+      </section>
+
+      <section id="ui">
+        <h2>13. UI 与交互要求</h2>
+        <ul>
+          <li>移动端优先，使用 rem 适配。</li>
+          <li>保留当前视觉资源和图标。</li>
+          <li>列表页支持空状态、loading、加载更多。</li>
+          <li>弹窗、ActionSheet、Toast 使用 Vant 4。</li>
+          <li>管理页面可使用 Element Plus。</li>
+          <li>Vue2 的 <code>/deep/</code> 迁移为 <code>::v-deep(...)</code>。</li>
+          <li>Vue2 的 <code>.sync</code> 和部分组件 <code>v-model</code> 迁移为 Vue3 语法。</li>
+        </ul>
+      </section>
+
+      <section id="components">
+        <h2>14. 组件清单</h2>
+        <table>
+          <thead><tr><th>组件</th><th>说明</th><th>Vue3 重建建议</th></tr></thead>
+          <tbody>
+            <tr><td>Header</td><td>话题/用户/页面头部</td><td>拆分为 AppHeader、UserHeader、TopicHeader</td></tr>
+            <tr><td>topicListStyleOne / Two</td><td>帖子列表卡片</td><td>统一为 TopicCardList + TopicCard</td></tr>
+            <tr><td>ArticleDetail</td><td>审核文章/帖子详情</td><td>与前台详情共用媒体组件</td></tr>
+            <tr><td>Reward</td><td>打赏</td><td>独立 composable 拉取配置和记录</td></tr>
+            <tr><td>ListPlayer</td><td>视频播放器</td><td>封装 Vue3 播放器适配层</td></tr>
+            <tr><td>Rank</td><td>榜单</td><td>拆分榜单列表和日期选择</td></tr>
+            <tr><td>MobileLogin</td><td>手机号登录</td><td>改为 Vant 4 Dialog/Popup</td></tr>
+            <tr><td>Map / MapSearch</td><td>地图选择和搜索</td><td>封装高德地图初始化、销毁和 PlaceSearch</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="migration">
+        <h2>15. 迁移实现建议</h2>
+        <ol>
+          <li>使用 Vite 创建 Vue3 + JS 项目，安装 Vue Router 4、Pinia、axios、qs、js-cookie、Vant 4、Element Plus、Less、Swiper。</li>
+          <li>先迁移 request、mc、oauth、useSite、useAuth、useClient、useWechatShare、useAnonymous、useNumberFormat、usePvStat、useBackTop。</li>
+          <li>页面迁移顺序：管理首页、审核页、话题管理、前台首页、话题列表、话题详情、帖子详情、发帖、个人中心、互动列表、专题页。</li>
+          <li>替换不兼容依赖：Vant 2 到 Vant 4，Element UI 到 Element Plus，vue-awesome-swiper 到 swiper/vue，Vuex 到 Pinia。</li>
+        </ol>
+      </section>
+
+      <section id="acceptance">
+        <h2>16. 验收标准</h2>
+        <h3>16.1 构建验收</h3>
+        <ul>
+          <li><code>npm run dev</code> 可启动。</li>
+          <li><code>npm run build</code> 成功输出 <code>circle-h5</code>。</li>
+          <li><code>npm run build:xianan</code> 成功输出 <code>circle-h5-xianan</code>。</li>
+          <li><code>npm run build:xiantao</code> 成功输出 <code>circle-h5-xiantao</code>。</li>
+        </ul>
+        <h3>16.2 功能验收</h3>
+        <p>首页、搜索、话题详情、帖子详情、图片预览、视频播放、点赞、收藏、关注、评论、图文发帖、视频发帖、App 签名、微信授权、微信分享、个人中心、管理审核、话题配置、多站点页面均需通过。</p>
+        <h3>16.3 兼容验收</h3>
+        <p>覆盖 iOS Safari、Android Chrome、微信 iOS、微信 Android、App iOS WebView、App Android WebView。</p>
+      </section>
+
+      <section id="risks">
+        <h2>17. 主要风险点</h2>
+        <table>
+          <thead><tr><th>风险</th><th>等级</th><th>应对</th></tr></thead>
+          <tbody>
+            <tr><td>Vant 2 到 Vant 4 API 差异</td><td>高</td><td>逐页迁移并建立组件适配层</td></tr>
+            <tr><td>Element UI 不兼容 Vue3</td><td>中</td><td>管理页集中改造为 Element Plus</td></tr>
+            <tr><td>Swiper 版本跨度大</td><td>高</td><td>使用新版 swiper/vue 重写配置</td></tr>
+            <tr><td>阿里云播放器组件兼容性</td><td>高</td><td>优先做播放器适配组件</td></tr>
+            <tr><td>App bridge 行为不可本地完全验证</td><td>高</td><td>准备 mock bridge 和真机回归</td></tr>
+            <tr><td>微信 OAuth/分享</td><td>高</td><td>使用测试域名和真机微信验证</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="mvp">
+        <h2>18. 推荐最小可交付版本</h2>
+        <p>第一版覆盖项目骨架、首页、话题列表、话题详情、帖子详情、登录弹窗、点赞/收藏/评论、基础图文发帖、微信分享和默认站点构建。</p>
+        <p>第二版补齐视频上传/播放、地图、个人中心、互动列表、咸安/仙桃定制页和管理审核页。</p>
+        <p>第三版优化大组件拆分、统一卡片组件、接口 action 函数语义化、错误兜底、埋点、自动化测试和真机测试清单。</p>
+      </section>
+
+      <section id="prompt">
+        <h2>19. 生成新项目时的提示词建议</h2>
+        <pre><code>请基于 Vue3 + JavaScript + Vite 创建一个移动端 H5 项目，业务为“圈子/话题社区”。请使用 vue-router 4 hash 模式、Pinia、axios、Vant 4、Element Plus、Less、swiper/vue、js-cookie。项目需要保留现有路由、接口路径、多站点构建、App bridge、微信授权、微信分享、发帖、评论、点赞、收藏、关注、个人中心、审核管理和专题页能力。</code></pre>
+      </section>
+
+      <section id="mapping">
+        <h2>20. 附录：旧项目到新项目映射</h2>
+        <table>
+          <thead><tr><th>旧文件</th><th>新位置建议</th></tr></thead>
+          <tbody>
+            <tr><td><code>src/utils/api.js</code></td><td><code>src/utils/request.js</code></td></tr>
+            <tr><td><code>src/api/post.js</code></td><td><code>src/api/circle.js</code> 等拆分文件</td></tr>
+            <tr><td><code>src/store/index.js</code></td><td><code>src/stores/app.js</code>、<code>auth.js</code>、<code>site.js</code></td></tr>
+            <tr><td><code>src/router/index.js</code></td><td><code>src/router/routes.js</code> + <code>src/router/index.js</code></td></tr>
+            <tr><td><code>src/utils/common.js</code></td><td><code>src/composables/useAnonymous.js</code>、<code>useNumberFormat.js</code>、<code>useNavigation.js</code></td></tr>
+            <tr><td><code>src/utils/clientConfig.js</code></td><td><code>src/composables/useClient.js</code>、<code>useSite.js</code>、<code>useAuth.js</code></td></tr>
+            <tr><td><code>src/utils/wxconfig.js</code></td><td><code>src/composables/useWechatShare.js</code></td></tr>
+            <tr><td><code>src/viewsfront/*</code></td><td><code>src/views/front/*</code></td></tr>
+            <tr><td><code>src/views/*</code></td><td><code>src/views/admin/*</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
